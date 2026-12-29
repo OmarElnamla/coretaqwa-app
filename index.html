@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>CoreTaqwa</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Download CoreTaqwa for Android. Watch, learn, test yourself. شاهد وتعلّم واختبر نفسك.">
+<meta property="og:title" content="CoreTaqwa">
+<meta property="og:description" content="شاهد وتعلّم واختبر نفسك · Watch, learn, test yourself">
+<meta property="og:image" content="https://omarelnamla.github.io/coretaqwa-app/icon.png">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Plex;src:url(IBMPlexSansArabic-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Plex;src:url(IBMPlexSansArabic-SemiBold.ttf);font-weight:600;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101a1c);--ink:light-dark(#17302f,#e6efee);--soft:light-dark(#4c6265,#afc0c0);--band:light-dark(#e3efed,#192729);--line:light-dark(#c9dad8,#30444a);--link:light-dark(#0c625a,#93c9c8);--teal:#0f766c;--deep:#0a4f49;--gold:#f0d48a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Plex,system-ui,sans-serif;overflow-x:clip}
+html[lang=en] [lang=ar].t,html[lang=ar] [lang=en].t{display:none}
+.band{padding:clamp(40px,6vw,80px) max(5vw,18px)}
+.in{max-width:1080px;margin:auto}
+h1,h2,h3,p,ol,ul{margin:0}h1,h2,h3,b{font-weight:600}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header{background:var(--teal);color:#fff;position:relative;overflow:hidden;padding-block:22px 0!important}
+.stars{position:absolute;inset:0;width:100%;height:100%;opacity:.13}
+header .in{position:relative}
+nav{display:flex;align-items:center;gap:12px;font-weight:600;font-size:20px}
+nav img{width:40px;height:40px;border-radius:10px;border:1px solid #ffffff55}
+nav button{margin-inline-start:auto;min-height:44px;padding:0 18px;font:inherit;font-size:16px;color:#fff;background:none;border:1px solid #ffffff88;border-radius:10px;cursor:pointer}
+nav button:hover{background:#ffffff22}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:36px}
+h1{font-size:clamp(36px,5.4vw,56px);line-height:1.2;text-wrap:balance}
+.lead{font-size:19px;margin:18px 0 30px;max-width:34em}
+.get{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:8px 28px;border-radius:12px;background:var(--gold);color:#2b2205;font-weight:600;font-size:20px;text-decoration:none}
+.get:hover{background:#f7e3ab}
+.meta{margin:14px 0 48px;font-size:15px}
+.phone{justify-self:center;width:min(300px,84vw);height:430px;overflow:hidden;align-self:end}
+.body{height:620px;border:9px solid #0b2422;border-radius:38px;background:#f7fafa;color:#21393d;overflow:hidden;font-size:13px;line-height:1.45}
+.top{background:#d3e5e3;padding:26px 16px 16px;font-size:18px;font-weight:600}
+.find{margin-top:12px;background:#fff;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:400;color:#4c6265}
+.go{margin:14px;background:#2f6f73;color:#fff;border-radius:10px;padding:11px 14px;display:flex;gap:10px;align-items:center;font-weight:600}
+.row{display:flex;gap:12px;padding:12px 0;margin:0 14px;border-top:1px solid #d5e0df;align-items:center}
+.pic{flex:none;width:84px;height:52px;border-radius:8px;display:grid;place-items:center}
+.row b{display:block;font-size:14px}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:32px;counter-reset:n}
+.steps li{counter-increment:n;border-top:3px solid var(--link);padding-top:14px}
+.steps li::before{content:counter(n);font-size:34px;font-weight:600;line-height:1;color:var(--link);display:block;margin-bottom:10px}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.3;text-wrap:balance}
+h3{font-size:18px}
+.what{background:var(--band)}
+.what .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px}
+.what ul{list-style:none;padding:0}
+.what li{padding:16px 0;border-top:1px solid var(--line)}
+.what li:first-child{border:0;padding-top:0}
+.soft{color:var(--soft)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+footer{background:var(--deep);color:#fff;padding-block:28px!important;font-size:15px}
+@media(max-width:760px){.hero,.what .in,.notes{grid-template-columns:minmax(0,1fr)}.hero{gap:0}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.phone{height:340px}.meta{margin-bottom:32px}}
+@media(max-width:460px){.steps{grid-template-columns:minmax(0,1fr)}.get{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<header class="band">
+<svg class="stars" aria-hidden="true"><defs><pattern id="s" width="96" height="96" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="1.5"><rect x="24" y="24" width="48" height="48"/><rect x="24" y="24" width="48" height="48" transform="rotate(45 48 48)"/><path d="M0 48h14M82 48h14M48 0v14M48 82v14"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#s)"/></svg>
+<div class="in">
+<nav><img src="icon.png" alt="">CoreTaqwa<button id="lang" type="button">العربية</button></nav>
+<div class="hero">
+<div>
+<h1><span class="t" lang="en">Watch, learn, test yourself</span><span class="t" lang="ar">شاهد وتعلّم واختبر نفسك</span></h1>
+<p class="lead"><span class="t" lang="en">Free video courses in Arabic and English, with quizzes along the way. Start as a guest, without an account.</span><span class="t" lang="ar">دورات مجانية بالفيديو، بالعربية والإنجليزية، مع اختبارات في الطريق. ابدأ ضيفًا دون حساب.</span></p>
+<a class="get" href="https://github.com/OmarElnamla/coretaqwa-app/releases/latest/download/CoreTaqwa.apk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span class="t" lang="en">Download for Android</span><span class="t" lang="ar">تنزيل لنظام Android</span></a>
+<p class="meta"><span class="t" lang="en">59 MB. Android 7 or newer. Test version 1.0.0.</span><span class="t" lang="ar">59 ميغابايت. Android 7 أو أحدث. نسخة تجريبية 1.0.0.</span></p>
+</div>
+<div class="phone" aria-hidden="true"><div class="body">
+<div class="top"><span class="t" lang="en">What do you want to learn?</span><span class="t" lang="ar">ماذا تريد أن تتعلم؟</span><div class="find"><span class="t" lang="en">Search courses</span><span class="t" lang="ar">ابحث عن دورة</span></div></div>
+<div class="go"><svg width="16" height="16" viewBox="0 0 16 16" fill="#fff"><path d="M3 1l11 7-11 7z"/></svg><span class="t" lang="en">Continue</span><span class="t" lang="ar">متابعة</span></div>
+<div id="rows"></div>
+</div></div>
+</div></div>
+</header>
+<main>
+<section class="band"><div class="in">
+<h2><span class="t" lang="en">Install it in four steps</span><span class="t" lang="ar">ثبّته في أربع خطوات</span></h2>
+<ol class="steps">
+<li><h3><span class="t" lang="en">Download</span><span class="t" lang="ar">نزّل</span></h3><p class="soft"><span class="t" lang="en">Open this page on your phone and tap the yellow button.</span><span class="t" lang="ar">افتح هذه الصفحة على هاتفك واضغط الزر الأصفر.</span></p></li>
+<li><h3><span class="t" lang="en">Open the file</span><span class="t" lang="ar">افتح الملف</span></h3><p class="soft"><span class="t" lang="en">Tap the finished download, or find CoreTaqwa.apk in Downloads.</span><span class="t" lang="ar">اضغط التنزيل المكتمل، أو ابحث عن CoreTaqwa.apk في التنزيلات.</span></p></li>
+<li><h3><span class="t" lang="en">Allow it</span><span class="t" lang="ar">اسمح بالتثبيت</span></h3><p class="soft"><span class="t" lang="en">Android asks because the app isn't from Google Play. Allow your browser to install it.</span><span class="t" lang="ar">يسألك Android لأن التطبيق ليس من Google Play. اسمح للمتصفح بتثبيته.</span></p></li>
+<li><h3><span class="t" lang="en">Install and start</span><span class="t" lang="ar">ثبّت وابدأ</span></h3><p class="soft"><span class="t" lang="en">Tap Install, open CoreTaqwa and choose a course.</span><span class="t" lang="ar">اضغط تثبيت، ثم افتح CoreTaqwa واختر دورة.</span></p></li>
+</ol></div></section>
+<section class="band what"><div class="in">
+<h2><span class="t" lang="en">What you can do in the app</span><span class="t" lang="ar">ماذا يمكنك أن تفعل في التطبيق</span></h2>
+<ul>
+<li><h3><span class="t" lang="en">Follow a course</span><span class="t" lang="ar">تابع دورة</span></h3><p class="soft"><span class="t" lang="en">Lessons are YouTube videos in order, and the app remembers where you stopped.</span><span class="t" lang="ar">الدروس فيديوهات من YouTube مرتبة، ويتذكر التطبيق أين توقفت.</span></p></li>
+<li><h3><span class="t" lang="en">Check what you learned</span><span class="t" lang="ar">اختبر ما تعلمته</span></h3><p class="soft"><span class="t" lang="en">Courses can have quizzes, and some give a certificate when you pass them all.</span><span class="t" lang="ar">يمكن أن تتضمن الدورات اختبارات، ويمنح بعضها شهادة عند اجتيازها كلها.</span></p></li>
+<li><h3><span class="t" lang="en">Teach your own course</span><span class="t" lang="ar">أنشئ دورتك</span></h3><p class="soft"><span class="t" lang="en">Apply as a creator and build a course from a playlist. An admin checks it before it is published.</span><span class="t" lang="ar">قدّم طلبًا لتصبح منشئًا وابنِ دورة من قائمة تشغيل. يراجعها أحد المشرفين قبل نشرها.</span></p></li>
+</ul></div></section>
+<section class="band"><div class="in notes">
+<div><h3><span class="t" lang="en">Updating</span><span class="t" lang="ar">التحديث</span></h3><p class="soft"><span class="t" lang="en">Download again from this page and install over the old version. Your progress stays.</span><span class="t" lang="ar">نزّل مرة أخرى من هذه الصفحة وثبّت فوق النسخة القديمة. يبقى تقدمك محفوظًا.</span></p></div>
+<div><h3><span class="t" lang="en">iPhone</span><span class="t" lang="ar">iPhone</span></h3><p class="soft"><span class="t" lang="en">There is no iPhone version yet.</span><span class="t" lang="ar">لا توجد نسخة لهواتف iPhone بعد.</span></p></div>
+<div><h3><span class="t" lang="en">Privacy</span><span class="t" lang="ar">الخصوصية</span></h3><p class="soft"><span class="t" lang="en">The privacy policy and terms are in the app. CoreTaqwa is for people aged 13 and over.</span><span class="t" lang="ar">سياسة الخصوصية والشروط داخل التطبيق. CoreTaqwa لمن أعمارهم 13 عامًا فأكثر.</span></p></div>
+</div></section>
+</main>
+<footer class="band"><div class="in">CoreTaqwa</div></footer>
+<script>
+{
+const rows=[['سير الصحابة',16,'#c9dfdb','#2f6f73'],['مدرسة القصص',9,'#f1e6c8','#6b5518'],['أين الطريق',2,'#2f6f73','#ddebea'],['صفوة الفوائد',13,'#ddebea','#1f4a4e']];
+document.getElementById('rows').innerHTML=rows.map(([t,n,b,f])=>`<div class="row"><div class="pic" style="background:${b}"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="${f}" stroke-width="2"><rect x="8" y="8" width="18" height="18"/><rect x="8" y="8" width="18" height="18" transform="rotate(45 17 17)"/></svg></div><div><b dir="rtl">${t}</b><span class="t" lang="en">${n} lessons</span><span class="t" lang="ar">عدد الدروس: ${n}</span></div></div>`).join('');
+const r=document.documentElement,b=document.getElementById('lang');
+const set=l=>{r.lang=l;r.dir=l==='ar'?'rtl':'ltr';b.textContent=l==='ar'?'English':'العربية';b.lang=l==='ar'?'en':'ar'};
+set((navigator.language||'').startsWith('ar')?'ar':'en');
+b.onclick=()=>set(r.lang==='ar'?'en':'ar');
+}
+</script>
+</body>
+</html>
