@@ -13,7 +13,7 @@
 <style>
 @font-face{font-family:Plex;src:url(IBMPlexSansArabic-Regular.ttf);font-weight:400;font-display:swap}
 @font-face{font-family:Plex;src:url(IBMPlexSansArabic-SemiBold.ttf);font-weight:600;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#101a1c);--ink:light-dark(#17302f,#e6efee);--soft:light-dark(#4c6265,#afc0c0);--band:light-dark(#e3efed,#192729);--line:light-dark(#c9dad8,#30444a);--link:light-dark(#0c625a,#93c9c8);--teal:#0f766c;--deep:#0a4f49;--gold:#f0d48a}
+:root{color-scheme:light;--bg:#f6faf9;--ink:#17302f;--soft:#47605f;--line:#c9dad8;--link:#0c625a;--teal:#0f766c;--deep:#073f3a;--gold:#f0d48a;--brown:#2b2205;--clay:#9c4a36}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Plex,system-ui,sans-serif;overflow-x:clip}
 html[lang=en] [lang=ar].t,html[lang=ar] [lang=en].t{display:none}
@@ -38,22 +38,76 @@ h1{font-size:clamp(36px,5.4vw,56px);line-height:1.2;text-wrap:balance}
 .shared{border:1px solid #ffffff88;border-radius:12px;padding:18px 20px 20px;margin:0 0 24px;max-width:34em}
 .shared p{margin:4px 0 14px}
 .shared[hidden]{display:none}
-.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:32px;counter-reset:n}
-.steps li{counter-increment:n;border-top:3px solid var(--link);padding-top:14px}
-.steps li::before{content:counter(n);font-size:34px;font-weight:600;line-height:1;color:var(--link);display:block;margin-bottom:10px}
-h2{font-size:clamp(26px,3.4vw,36px);line-height:1.3;text-wrap:balance}
-h3{font-size:18px}
-.what{background:var(--band)}
-.what .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px}
-.what ul{list-style:none;padding:0}
-.what li{padding:16px 0;border-top:1px solid var(--line)}
-.what li:first-child{border:0;padding-top:0}
+h2{font-size:clamp(28px,4vw,46px);line-height:1.2;text-wrap:balance}
+h3{font-size:20px;line-height:1.35}
 .soft{color:var(--soft)}
-.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.get{transition:transform .18s cubic-bezier(.2,.9,.3,1.3),background .18s}
+.get:hover{transform:translateY(-2px)}.get:active{transform:scale(.97)}
+.get svg path{transition:transform .2s}.get:hover svg{animation:drop .7s}
+@keyframes drop{40%{transform:translateY(4px)}}
+.try{background:var(--gold);color:var(--brown);position:relative;overflow:clip}
+.try .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center}
+.try p{margin-top:14px;font-size:19px;max-width:28em}
+.card{position:relative;background:#fff;color:var(--ink);border-radius:22px;padding:clamp(20px,3vw,34px);min-height:440px}
+.bar{height:10px;border-radius:5px;background:#dfeae8;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:5px;background:var(--teal);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.ask{font-size:clamp(21px,2.4vw,27px);font-weight:600;line-height:1.35;margin:20px 0 18px;min-height:2.7em}
+.opts{display:grid;gap:12px}
+.opts button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px 20px;font:600 19px/1.3 Plex,system-ui,sans-serif;color:inherit;text-align:start;background:#fff;border:2px solid #b9cfcd;border-radius:14px;cursor:pointer;transition:transform .15s,background .2s,border-color .2s}
+.opts button:hover:enabled{border-color:var(--teal);background:#eef6f5}
+.opts button:active:enabled{transform:scale(.98)}
+.opts button:disabled{cursor:default;color:inherit}
+.opts .good{background:var(--teal);border-color:var(--teal);color:#fff!important}
+.opts .bad{background:#f6e3dc;border-color:var(--clay);color:#5c2416!important;animation:no .35s}
+@keyframes no{25%{transform:translateX(-7px)}60%{transform:translateX(6px)}}
+.say{min-height:52px;margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;font-size:18px}
+.next{min-height:50px;padding:0 24px;border:0;border-radius:12px;background:var(--deep);color:#fff;font:600 17px/1 Plex,system-ui,sans-serif;cursor:pointer}
+.next:hover{background:var(--teal)}
+.end{text-align:center;padding-top:26px}.end b{display:block;font-size:64px;line-height:1.2;color:var(--teal)}.end p{margin:6px auto 22px}
+.bit{position:absolute;width:14px;height:14px;pointer-events:none;top:45%;left:50%}
+.tour{background:#dcebe8;overflow:clip}
+.reel{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x proximity;padding:36px max(5vw,18px) 18px;margin-inline:calc(-1*max(5vw,18px));scrollbar-color:var(--teal) transparent}
+.reel li{flex:0 0 min(270px,72vw);scroll-snap-align:center;list-style:none}
+.reel img{display:block;width:100%;height:auto;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.reel li:hover img{transform:translateY(-8px) rotate(-1.2deg)}
+.reel h3{margin-top:18px}
+.how{background:var(--deep);color:#fff}
+.steps{list-style:none;padding:0;margin-top:44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.steps::before,.steps::after{content:"";position:absolute;top:20px;inset-inline:22px 25%;height:5px;border-radius:3px;background:#ffffff2e}
+.steps::after{background:var(--gold);transform-origin:left}
+[dir=rtl] .steps::after{transform-origin:right}
+.steps li{padding-inline-end:26px;position:relative;z-index:1}
+.steps li::before{content:"";display:block;width:36px;height:36px;margin:5px 4px 25px;background:var(--gold);border:6px solid var(--deep);outline:4px solid var(--gold);border-radius:50%}
+.steps li:last-child::before{border-radius:4px;transform:rotate(45deg) scale(.86)}
+.steps p{color:#d5e8e5;margin-top:6px}
+.teach .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;align-items:center}
+.teach p{margin-top:14px;font-size:19px;max-width:32em}
+.pile{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pile div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;display:grid;gap:9px}
+.pile i{display:grid;place-items:center;height:46px;border-radius:9px;background:var(--link);color:#fff;font-style:normal}
+.pile i:last-child{background:var(--gold);color:var(--brown)}
+.pile svg{width:16px;height:16px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:1px solid var(--line);padding-top:36px}
+.last{background:var(--teal);color:#fff;text-align:center;position:relative;overflow:hidden}
+.last .in{position:relative}.last .get{margin-top:28px}
 #ad{display:block;width:min(320px,84vw);aspect-ratio:9/16;justify-self:center;border-radius:24px;border:1px solid #ffffff55;background:var(--deep);margin-bottom:48px}
 footer{background:var(--deep);color:#fff;padding-block:28px!important;font-size:15px}
-@media(max-width:760px){.hero,.what .in,.notes{grid-template-columns:minmax(0,1fr)}.hero{gap:0}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.meta{margin-bottom:32px}}
-@media(max-width:460px){.steps{grid-template-columns:minmax(0,1fr)}.get{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:no-preference){
+.stars rect[fill]{animation:drift 26s linear infinite}
+@keyframes drift{to{transform:translate(96px,96px)}}
+.hero h1,.hero .lead,.hero .get,.hero .meta{animation:in .7s cubic-bezier(.2,.8,.2,1) backwards}.hero .lead{animation-delay:.08s}.hero .get{animation-delay:.16s}.hero .meta{animation-delay:.22s}#ad{animation:in .9s .1s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes in{from{opacity:0;transform:translateY(26px)}}
+@supports(animation-timeline:view()){
+.steps::after{animation:fill linear both;animation-timeline:view();animation-range:entry 60% cover 50%}
+@keyframes fill{from{transform:scaleX(0)}}
+.pile i{animation:sort linear backwards;animation-timeline:view();animation-range:entry 0% cover 38%}
+.pile div:nth-child(1) i{--x:40px;--y:60px;--r:-24deg}.pile div:nth-child(2) i{--x:-50px;--y:-30px;--r:18deg}.pile div:nth-child(3) i{--x:-70px;--y:44px;--r:-14deg}
+@keyframes sort{from{transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+}}
+@media(max-width:760px){.hero,.try .in,.teach .in,.notes{grid-template-columns:minmax(0,1fr)}.hero{gap:0}.meta{margin-bottom:32px}
+.steps{grid-template-columns:minmax(0,1fr);gap:26px}.steps::before,.steps::after{inset-inline:20px auto;width:5px;height:auto;inset-block:20px 70px}.steps::after{transform-origin:top!important}.steps li{padding-inline:64px 0;min-height:64px}.steps li::before{position:absolute;inset-inline-start:0;top:-2px}}
+@media(prefers-reduced-motion:no-preference){@media(max-width:760px){@keyframes fill{from{transform:scaleY(0)}}}}
+@media(max-width:460px){.get{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
@@ -77,26 +131,36 @@ footer{background:var(--deep);color:#fff;padding-block:28px!important;font-size:
 </div></div>
 </header>
 <main>
-<section class="band"><div class="in">
+<section class="band try" id="try"><div class="in">
+<div><h2><span class="t" lang="en">Try a lesson quiz</span><span class="t" lang="ar">جرّب اختبار درس</span></h2><p><span class="t" lang="en">Three questions, just like at the end of a lesson. Do you know them all?</span><span class="t" lang="ar">ثلاثة أسئلة، كما في نهاية الدرس. هل تعرفها كلها؟</span></p></div>
+<div class="card" id="quiz"><noscript>JavaScript</noscript></div>
+</div></section>
+<section class="band tour"><div class="in">
+<h2><span class="t" lang="en">Take a look inside</span><span class="t" lang="ar">ألقِ نظرة على التطبيق</span></h2>
+<ul class="reel" tabindex="0" aria-label="TaqwaCore" style="margin-bottom:0">
+<li><img class="t" lang="en" src="app-home.webp" width="520" height="1072" loading="lazy" alt=""><img class="t" lang="ar" src="app-home-arabic.webp" width="520" height="1072" loading="lazy" alt=""><h3><span class="t" lang="en">Find a course</span><span class="t" lang="ar">اعثر على دورة</span></h3><p class="soft"><span class="t" lang="en">Search in Arabic or English, and continue where you stopped.</span><span class="t" lang="ar">ابحث بالعربية أو الإنجليزية، وتابع من حيث توقفت.</span></p></li>
+<li><img src="app-quiz.webp" width="520" height="1072" loading="lazy" alt=""><h3><span class="t" lang="en">Test yourself</span><span class="t" lang="ar">اختبر نفسك</span></h3><p class="soft"><span class="t" lang="en">Short quizzes show you what you really learned.</span><span class="t" lang="ar">اختبارات قصيرة تكشف ما تعلّمته حقًا.</span></p></li>
+<li><img src="app-learning.webp" width="520" height="1072" loading="lazy" alt=""><h3><span class="t" lang="en">Keep going</span><span class="t" lang="ar">واصل التعلّم</span></h3><p class="soft"><span class="t" lang="en">Build a streak, practise your mistakes and write notes.</span><span class="t" lang="ar">حافظ على أيامك المتتالية، وتدرّب على أخطائك، واكتب ملاحظاتك.</span></p></li>
+<li><img src="app-ai-helper.webp" width="520" height="1072" loading="lazy" alt=""><h3><span class="t" lang="en">Build a course</span><span class="t" lang="ar">ابنِ دورة</span></h3><p class="soft"><span class="t" lang="en">Tell the AI helper what you want, in your own words.</span><span class="t" lang="ar">أخبر المساعد الذكي بما تريده بكلماتك.</span></p></li>
+</ul></div></section>
+<section class="band how"><div class="in">
 <h2><span class="t" lang="en">Install it in four steps</span><span class="t" lang="ar">ثبّته في أربع خطوات</span></h2>
 <ol class="steps">
-<li><h3><span class="t" lang="en">Download</span><span class="t" lang="ar">نزّل</span></h3><p class="soft"><span class="t" lang="en">Open this page on your phone and tap the yellow button.</span><span class="t" lang="ar">افتح هذه الصفحة على هاتفك واضغط الزر الأصفر.</span></p></li>
-<li><h3><span class="t" lang="en">Open the file</span><span class="t" lang="ar">افتح الملف</span></h3><p class="soft"><span class="t" lang="en">Tap the finished download, or find TaqwaCore.apk in Downloads.</span><span class="t" lang="ar">اضغط التنزيل المكتمل، أو ابحث عن TaqwaCore.apk في التنزيلات.</span></p></li>
-<li><h3><span class="t" lang="en">Allow it</span><span class="t" lang="ar">اسمح بالتثبيت</span></h3><p class="soft"><span class="t" lang="en">Android asks because the app isn't from Google Play. Allow your browser to install it.</span><span class="t" lang="ar">يسألك Android لأن التطبيق ليس من Google Play. اسمح للمتصفح بتثبيته.</span></p></li>
-<li><h3><span class="t" lang="en">Install and start</span><span class="t" lang="ar">ثبّت وابدأ</span></h3><p class="soft"><span class="t" lang="en">Tap Install, open TaqwaCore and choose a course.</span><span class="t" lang="ar">اضغط تثبيت، ثم افتح TaqwaCore واختر دورة.</span></p></li>
+<li><h3><span class="t" lang="en">Download</span><span class="t" lang="ar">نزّل</span></h3><p><span class="t" lang="en">Open this page on your phone and tap the yellow button.</span><span class="t" lang="ar">افتح هذه الصفحة على هاتفك واضغط الزر الأصفر.</span></p></li>
+<li><h3><span class="t" lang="en">Open the file</span><span class="t" lang="ar">افتح الملف</span></h3><p><span class="t" lang="en">Tap the finished download, or find TaqwaCore.apk in Downloads.</span><span class="t" lang="ar">اضغط التنزيل المكتمل، أو ابحث عن TaqwaCore.apk في التنزيلات.</span></p></li>
+<li><h3><span class="t" lang="en">Allow it</span><span class="t" lang="ar">اسمح بالتثبيت</span></h3><p><span class="t" lang="en">Android asks because the app isn't from Google Play. Allow your browser to install it.</span><span class="t" lang="ar">يسألك Android لأن التطبيق ليس من Google Play. اسمح للمتصفح بتثبيته.</span></p></li>
+<li><h3><span class="t" lang="en">Install and start</span><span class="t" lang="ar">ثبّت وابدأ</span></h3><p><span class="t" lang="en">Tap Install, open TaqwaCore and choose a course.</span><span class="t" lang="ar">اضغط تثبيت، ثم افتح TaqwaCore واختر دورة.</span></p></li>
 </ol></div></section>
-<section class="band what"><div class="in">
-<h2><span class="t" lang="en">What you can do in the app</span><span class="t" lang="ar">ماذا يمكنك أن تفعل في التطبيق</span></h2>
-<ul>
-<li><h3><span class="t" lang="en">Follow a course</span><span class="t" lang="ar">تابع دورة</span></h3><p class="soft"><span class="t" lang="en">Lessons are YouTube videos in order, and the app remembers where you stopped.</span><span class="t" lang="ar">الدروس فيديوهات من YouTube مرتبة، ويتذكر التطبيق أين توقفت.</span></p></li>
-<li><h3><span class="t" lang="en">Check what you learned</span><span class="t" lang="ar">اختبر ما تعلمته</span></h3><p class="soft"><span class="t" lang="en">Courses can have quizzes, and some give a certificate when you pass them all.</span><span class="t" lang="ar">يمكن أن تتضمن الدورات اختبارات، ويمنح بعضها شهادة عند اجتيازها كلها.</span></p></li>
-<li><h3><span class="t" lang="en">Teach your own course</span><span class="t" lang="ar">أنشئ دورتك</span></h3><p class="soft"><span class="t" lang="en">Apply as a creator and build a course from a playlist. An admin checks it before it is published.</span><span class="t" lang="ar">قدّم طلبًا لتصبح منشئًا وابنِ دورة من قائمة تشغيل. يراجعها أحد المشرفين قبل نشرها.</span></p></li>
-</ul></div></section>
-<section class="band"><div class="in notes">
+<section class="band teach"><div class="in">
+<div><h2><span class="t" lang="en">Got a playlist? Make it a course.</span><span class="t" lang="ar">لديك قائمة تشغيل؟ حوّلها إلى دورة.</span></h2><p class="soft"><span class="t" lang="en">Apply as a creator, and the AI helper sorts your videos into sections with quizzes. An admin checks the course before it is published.</span><span class="t" lang="ar">قدّم طلبًا لتصبح منشئًا، ويرتّب المساعد الذكي فيديوهاتك في أقسام مع اختبارات. يراجع أحد المشرفين الدورة قبل نشرها.</span></p></div>
+<div class="pile" aria-hidden="true"><div><i><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1l11 7-11 7z"/></svg></i><i><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1l11 7-11 7z"/></svg></i><i><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1l11 7-11 7z"/></svg></i><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 1.5L14.5 8 8 14.5 1.5 8z"/></svg></i></div><div><i><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1l11 7-11 7z"/></svg></i><i><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1l11 7-11 7z"/></svg></i><i><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1l11 7-11 7z"/></svg></i><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 1.5L14.5 8 8 14.5 1.5 8z"/></svg></i></div><div><i><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1l11 7-11 7z"/></svg></i><i><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1l11 7-11 7z"/></svg></i><i><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1l11 7-11 7z"/></svg></i><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 1.5L14.5 8 8 14.5 1.5 8z"/></svg></i></div></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="in notes">
 <div><h3><span class="t" lang="en">Updating</span><span class="t" lang="ar">التحديث</span></h3><p class="soft"><span class="t" lang="en">Download again from this page and install over the old version. Your progress stays.</span><span class="t" lang="ar">نزّل مرة أخرى من هذه الصفحة وثبّت فوق النسخة القديمة. يبقى تقدمك محفوظًا.</span></p></div>
 <div><h3><span class="t" lang="en">iPhone</span><span class="t" lang="ar">iPhone</span></h3><p class="soft"><span class="t" lang="en">There is no iPhone version yet.</span><span class="t" lang="ar">لا توجد نسخة لهواتف iPhone بعد.</span></p></div>
 <div><h3><span class="t" lang="en">Privacy</span><span class="t" lang="ar">الخصوصية</span></h3><p class="soft"><span class="t" lang="en">The privacy policy and terms are in the app. TaqwaCore is for people aged 13 and over.</span><span class="t" lang="ar">سياسة الخصوصية والشروط داخل التطبيق. TaqwaCore لمن أعمارهم 13 عامًا فأكثر.</span></p></div>
 </div></section>
+<section class="band last"><svg class="stars" aria-hidden="true"><defs><pattern id="s2" width="96" height="96" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="1.5"><rect x="24" y="24" width="48" height="48"/><rect x="24" y="24" width="48" height="48" transform="rotate(45 48 48)"/><path d="M0 48h14M82 48h14M48 0v14M48 82v14"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#s2)"/></svg><div class="in"><h2><span class="t" lang="en">Ready for your first lesson?</span><span class="t" lang="ar">هل أنت مستعد لدرسك الأول؟</span></h2><a class="get" href="https://github.com/OmarElnamla/coretaqwa-app/releases/latest/download/TaqwaCore.apk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span class="t" lang="en">Download for Android</span><span class="t" lang="ar">تنزيل لنظام Android</span></a></div></section>
 </main>
 <footer class="band"><div class="in">TaqwaCore</div></footer>
 <script>
@@ -112,7 +176,22 @@ set((navigator.language||'').startsWith('ar')?'ar':'en');
 // Plays silently while it is on the screen, unless the visitor paused it.
 new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(!seen)ad.pause();else if(!still&&!stopped&&!ad.ended)play()},{threshold:.25}).observe(ad);
 ad.onpause=()=>{if(seen&&!ad.ended&&ad.readyState>2)stopped=true};ad.onplay=()=>{stopped=false};
-b.onclick=()=>set(r.lang==='ar'?'en':'ar');
+b.onclick=()=>{set(r.lang==='ar'?'en':'ar');draw()};
+// The quiz. It only runs on this page and sends nothing.
+const Q=[[['How many letters are in the Arabic alphabet?','كم عدد حروف اللغة العربية؟'],[['26','٢٦'],['28','٢٨'],['30','٣٠']],1],
+[['In which month do Muslims fast?','في أي شهر يصوم المسلمون؟'],[['Ramadan','رمضان'],['Shawwal','شوال'],['Rajab','رجب']],0],
+[['How many verses are in Surah Al-Fatihah?','كم عدد آيات سورة الفاتحة؟'],[['5','٥'],['6','٦'],['7','٧']],2]];
+const box=document.getElementById('quiz');let at=0,picked=-1,score=0;
+const say=(en,ar)=>r.lang==='ar'?ar:en;
+const burst=n=>{if(still)return;for(let i=0;i<n;i++){const e=document.createElement('i');e.className='bit';e.style.cssText='background:'+['#0f766c','#d0a53a','#93c9c8'][i%3]+';border-radius:'+(i%2?'50%':'2px');box.append(e);const a=Math.random()*6.28,d=90+Math.random()*190;e.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+70}px) rotate(${a*140}deg)`,opacity:0}],{duration:900+Math.random()*600,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=()=>e.remove()}};
+function draw(){const l=r.lang==='ar'?1:0,num=n=>l?n.toLocaleString('ar-EG'):n;
+const bar=n=>`<div class="bar"><i style="width:${n/Q.length*100}%"></i></div>`;
+if(at===Q.length){box.innerHTML=bar(at)+`<div class="end" tabindex="-1"><b>${num(score)} / ${num(Q.length)}</b><p>${score===Q.length?say('All right! In the app, some courses give you a certificate for this.','كلها صحيحة! في التطبيق، تمنحك بعض الدورات شهادة على ذلك.'):say('Good try. In the app, you can practise every mistake.','محاولة جيدة. في التطبيق، يمكنك التدرّب على كل خطأ.')}</p><button class="next" type="button">${say('Try again','حاول مجددًا')}</button></div>`;box.querySelector('.next').onclick=()=>{at=score=0;picked=-1;draw();box.querySelector('.opts button').focus({preventScroll:true})};return}
+const [q,o,right]=Q[at],done=picked>=0,ok=picked===right;
+box.innerHTML=bar(at+(done?1:0))+`<p class="ask">${q[l]}</p><div class="opts">${o.map((x,i)=>`<button type="button" ${done?'disabled':''} class="${done&&i===picked?(ok?'good':'bad'):''}">${x[l]}${done&&i===picked?`<span aria-hidden="true">${ok?'✓':'✕'}</span>`:''}</button>`).join('')}</div><div class="say" role="status">${done?`<span>${ok?say('Right!','أحسنت!'):say('Not right','إجابة غير صحيحة')}</span><button class="next" type="button">${at===Q.length-1?say('See result','النتيجة'):say('Next','التالي')}</button>`:''}</div>`;
+box.querySelectorAll('.opts button').forEach((e,i)=>e.onclick=()=>{picked=i;if(i===right)score++;draw();if(i===right)burst(16);box.querySelector('.next').focus({preventScroll:true})});
+const n=box.querySelector('.next');if(n)n.onclick=()=>{at++;picked=-1;draw();if(at===Q.length){box.querySelector('.end').focus({preventScroll:true});if(score===Q.length)burst(60)}else box.querySelector('.opts button').focus({preventScroll:true})}}
+draw();
 }
 </script>
 </body>
