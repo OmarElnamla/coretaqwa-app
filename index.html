@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>CoreTaqwa</title>
+<title>TaqwaCore</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Download CoreTaqwa for Android. Watch, learn, test yourself. شاهد وتعلّم واختبر نفسك.">
-<meta property="og:title" content="CoreTaqwa">
+<meta name="description" content="Download TaqwaCore for Android. Watch, learn, test yourself. شاهد وتعلّم واختبر نفسك.">
+<meta property="og:title" content="TaqwaCore">
 <meta property="og:description" content="شاهد وتعلّم واختبر نفسك · Watch, learn, test yourself">
 <meta property="og:image" content="https://omarelnamla.github.io/coretaqwa-app/icon.png">
 <link rel="icon" href="icon.png">
@@ -58,8 +58,14 @@ h3{font-size:18px}
 .what li:first-child{border:0;padding-top:0}
 .soft{color:var(--soft)}
 .notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.ad{background:var(--band)}
+.ad .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:40px;align-items:center;justify-content:space-between}
+.ad p{margin:14px 0 24px;max-width:32em}
+.ad video{display:block;width:100%;max-width:320px;aspect-ratio:9/16;justify-self:center;border-radius:20px;background:var(--teal)}
+.sound{min-height:52px;padding:0 24px;border:0;border-radius:12px;background:var(--teal);color:#fff;font:600 17px/1.4 Plex,system-ui,sans-serif;cursor:pointer}
+.sound:hover{background:var(--deep)}
 footer{background:var(--deep);color:#fff;padding-block:28px!important;font-size:15px}
-@media(max-width:760px){.hero,.what .in,.notes{grid-template-columns:minmax(0,1fr)}.hero{gap:0}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.phone{height:340px}.meta{margin-bottom:32px}}
+@media(max-width:760px){.hero,.what .in,.ad .in,.notes{grid-template-columns:minmax(0,1fr)}.hero{gap:0}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.phone{height:340px}.meta{margin-bottom:32px}}
 @media(max-width:460px){.steps{grid-template-columns:minmax(0,1fr)}.get{width:100%;justify-content:center}}
 </style>
 </head>
@@ -67,7 +73,7 @@ footer{background:var(--deep);color:#fff;padding-block:28px!important;font-size:
 <header class="band">
 <svg class="stars" aria-hidden="true"><defs><pattern id="s" width="96" height="96" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="1.5"><rect x="24" y="24" width="48" height="48"/><rect x="24" y="24" width="48" height="48" transform="rotate(45 48 48)"/><path d="M0 48h14M82 48h14M48 0v14M48 82v14"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#s)"/></svg>
 <div class="in">
-<nav><img src="icon.png" alt="">CoreTaqwa<button id="lang" type="button">العربية</button></nav>
+<nav><img src="icon.png" alt="">TaqwaCore<button id="lang" type="button">العربية</button></nav>
 <div class="hero">
 <div>
 <h1><span class="t" lang="en">Watch, learn, test yourself</span><span class="t" lang="ar">شاهد وتعلّم واختبر نفسك</span></h1>
@@ -77,8 +83,8 @@ footer{background:var(--deep);color:#fff;padding-block:28px!important;font-size:
 <p><span class="t" lang="en">Do you have the app? Open the course there. If nothing happens, download the app first, then come back to this link.</span><span class="t" lang="ar">هل لديك التطبيق؟ افتح الدورة فيه. إذا لم يحدث شيء، فنزّل التطبيق أولًا، ثم عُد إلى هذا الرابط.</span></p>
 <a class="get" id="open"><span class="t" lang="en">Open in the app</span><span class="t" lang="ar">فتح في التطبيق</span></a>
 </div>
-<a class="get" href="https://github.com/OmarElnamla/coretaqwa-app/releases/latest/download/CoreTaqwa.apk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span class="t" lang="en">Download for Android</span><span class="t" lang="ar">تنزيل لنظام Android</span></a>
-<p class="meta"><span class="t" lang="en">44 MB. Android 7 or newer. Test version 1.5.0.</span><span class="t" lang="ar">44 ميغابايت. Android 7 أو أحدث. نسخة تجريبية 1.5.0.</span></p>
+<a class="get" href="https://github.com/OmarElnamla/coretaqwa-app/releases/latest/download/TaqwaCore.apk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span class="t" lang="en">Download for Android</span><span class="t" lang="ar">تنزيل لنظام Android</span></a>
+<p class="meta"><span class="t" lang="en">44 MB. Android 7 or newer. Test version 1.5.1.</span><span class="t" lang="ar">44 ميغابايت. Android 7 أو أحدث. نسخة تجريبية 1.5.1.</span></p>
 </div>
 <div class="phone" aria-hidden="true"><div class="body">
 <div class="top"><span class="t" lang="en">What do you want to learn?</span><span class="t" lang="ar">ماذا تريد أن تتعلم؟</span><div class="find"><span class="t" lang="en">Search courses</span><span class="t" lang="ar">ابحث عن دورة</span></div></div>
@@ -88,13 +94,21 @@ footer{background:var(--deep);color:#fff;padding-block:28px!important;font-size:
 </div></div>
 </header>
 <main>
+<section class="band ad"><div class="in">
+<div>
+<h2><span class="t" lang="en">What is TaqwaCore?</span><span class="t" lang="ar">ما هو TaqwaCore؟</span></h2>
+<p class="soft"><span class="t" lang="en">See it in 34 seconds. It works without sound, or turn the sound on to hear the explanation.</span><span class="t" lang="ar">تعرّف عليه في 42 ثانية. يمكنك متابعته دون صوت، أو تشغيل الصوت لسماع الشرح.</span></p>
+<button class="sound" id="sound" type="button"><span class="t" lang="en">Play with sound</span><span class="t" lang="ar">تشغيل مع الصوت</span></button>
+</div>
+<video id="ad" controls muted playsinline preload="none"></video>
+</div></section>
 <section class="band"><div class="in">
 <h2><span class="t" lang="en">Install it in four steps</span><span class="t" lang="ar">ثبّته في أربع خطوات</span></h2>
 <ol class="steps">
 <li><h3><span class="t" lang="en">Download</span><span class="t" lang="ar">نزّل</span></h3><p class="soft"><span class="t" lang="en">Open this page on your phone and tap the yellow button.</span><span class="t" lang="ar">افتح هذه الصفحة على هاتفك واضغط الزر الأصفر.</span></p></li>
-<li><h3><span class="t" lang="en">Open the file</span><span class="t" lang="ar">افتح الملف</span></h3><p class="soft"><span class="t" lang="en">Tap the finished download, or find CoreTaqwa.apk in Downloads.</span><span class="t" lang="ar">اضغط التنزيل المكتمل، أو ابحث عن CoreTaqwa.apk في التنزيلات.</span></p></li>
+<li><h3><span class="t" lang="en">Open the file</span><span class="t" lang="ar">افتح الملف</span></h3><p class="soft"><span class="t" lang="en">Tap the finished download, or find TaqwaCore.apk in Downloads.</span><span class="t" lang="ar">اضغط التنزيل المكتمل، أو ابحث عن TaqwaCore.apk في التنزيلات.</span></p></li>
 <li><h3><span class="t" lang="en">Allow it</span><span class="t" lang="ar">اسمح بالتثبيت</span></h3><p class="soft"><span class="t" lang="en">Android asks because the app isn't from Google Play. Allow your browser to install it.</span><span class="t" lang="ar">يسألك Android لأن التطبيق ليس من Google Play. اسمح للمتصفح بتثبيته.</span></p></li>
-<li><h3><span class="t" lang="en">Install and start</span><span class="t" lang="ar">ثبّت وابدأ</span></h3><p class="soft"><span class="t" lang="en">Tap Install, open CoreTaqwa and choose a course.</span><span class="t" lang="ar">اضغط تثبيت، ثم افتح CoreTaqwa واختر دورة.</span></p></li>
+<li><h3><span class="t" lang="en">Install and start</span><span class="t" lang="ar">ثبّت وابدأ</span></h3><p class="soft"><span class="t" lang="en">Tap Install, open TaqwaCore and choose a course.</span><span class="t" lang="ar">اضغط تثبيت، ثم افتح TaqwaCore واختر دورة.</span></p></li>
 </ol></div></section>
 <section class="band what"><div class="in">
 <h2><span class="t" lang="en">What you can do in the app</span><span class="t" lang="ar">ماذا يمكنك أن تفعل في التطبيق</span></h2>
@@ -106,10 +120,10 @@ footer{background:var(--deep);color:#fff;padding-block:28px!important;font-size:
 <section class="band"><div class="in notes">
 <div><h3><span class="t" lang="en">Updating</span><span class="t" lang="ar">التحديث</span></h3><p class="soft"><span class="t" lang="en">Download again from this page and install over the old version. Your progress stays.</span><span class="t" lang="ar">نزّل مرة أخرى من هذه الصفحة وثبّت فوق النسخة القديمة. يبقى تقدمك محفوظًا.</span></p></div>
 <div><h3><span class="t" lang="en">iPhone</span><span class="t" lang="ar">iPhone</span></h3><p class="soft"><span class="t" lang="en">There is no iPhone version yet.</span><span class="t" lang="ar">لا توجد نسخة لهواتف iPhone بعد.</span></p></div>
-<div><h3><span class="t" lang="en">Privacy</span><span class="t" lang="ar">الخصوصية</span></h3><p class="soft"><span class="t" lang="en">The privacy policy and terms are in the app. CoreTaqwa is for people aged 13 and over.</span><span class="t" lang="ar">سياسة الخصوصية والشروط داخل التطبيق. CoreTaqwa لمن أعمارهم 13 عامًا فأكثر.</span></p></div>
+<div><h3><span class="t" lang="en">Privacy</span><span class="t" lang="ar">الخصوصية</span></h3><p class="soft"><span class="t" lang="en">The privacy policy and terms are in the app. TaqwaCore is for people aged 13 and over.</span><span class="t" lang="ar">سياسة الخصوصية والشروط داخل التطبيق. TaqwaCore لمن أعمارهم 13 عامًا فأكثر.</span></p></div>
 </div></section>
 </main>
-<footer class="band"><div class="in">CoreTaqwa</div></footer>
+<footer class="band"><div class="in">TaqwaCore</div></footer>
 <script>
 {
 const course=new URLSearchParams(location.search).get('course')||'';
@@ -117,8 +131,15 @@ if(/^[0-9a-f-]{36}$/i.test(course)){document.getElementById('open').href='coreta
 const rows=[['سير الصحابة',16,'#c9dfdb','#2f6f73'],['مدرسة القصص',9,'#f1e6c8','#6b5518'],['أين الطريق',2,'#2f6f73','#ddebea'],['صفوة الفوائد',13,'#ddebea','#1f4a4e']];
 document.getElementById('rows').innerHTML=rows.map(([t,n,b,f])=>`<div class="row"><div class="pic" style="background:${b}"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="${f}" stroke-width="2"><rect x="8" y="8" width="18" height="18"/><rect x="8" y="8" width="18" height="18" transform="rotate(45 17 17)"/></svg></div><div><b dir="rtl">${t}</b><span class="t" lang="en">${n} lessons</span><span class="t" lang="ar">عدد الدروس: ${n}</span></div></div>`).join('');
 const r=document.documentElement,b=document.getElementById('lang');
-const set=l=>{r.lang=l;r.dir=l==='ar'?'rtl':'ltr';b.textContent=l==='ar'?'English':'العربية';b.lang=l==='ar'?'en':'ar'};
+const ad=document.getElementById('ad'),still=matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData;
+let seen=false,stopped=false;
+const play=()=>ad.play().catch(()=>{});
+const set=l=>{r.lang=l;ad.pause();ad.muted=true;ad.poster=`ad-${l}.jpg`;ad.src=`ad-${l}.mp4`;ad.setAttribute('aria-label',l==='ar'?'فيديو: ما هو TaqwaCore؟':'Video: What is TaqwaCore?');if(seen&&!still&&!stopped)play();r.dir=l==='ar'?'rtl':'ltr';b.textContent=l==='ar'?'English':'العربية';b.lang=l==='ar'?'en':'ar'};
 set((navigator.language||'').startsWith('ar')?'ar':'en');
+// Plays silently while it is on the screen, unless the visitor paused it.
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(!seen)ad.pause();else if(!still&&!stopped&&!ad.ended)play()},{threshold:.5}).observe(ad);
+ad.onpause=()=>{if(seen&&!ad.ended&&ad.readyState>2)stopped=true};ad.onplay=()=>{stopped=false};
+document.getElementById('sound').onclick=()=>{ad.muted=false;ad.currentTime=0;play();ad.scrollIntoView({block:'center',behavior:still?'auto':'smooth'})};
 b.onclick=()=>set(r.lang==='ar'?'en':'ar');
 }
 </script>

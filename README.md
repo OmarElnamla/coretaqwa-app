@@ -1,4 +1,4 @@
-# CoreTaqwa download page
+# TaqwaCore download page
 
 https://omarelnamla.github.io/coretaqwa-app/
 
